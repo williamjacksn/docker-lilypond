@@ -3,7 +3,7 @@ FROM ghcr.io/astral-sh/uv:0.13.10-trixie-slim
 ARG DEBIAN_FRONTEND="noninteractive"
 
 # https://gitlab.com/lilypond/lilypond/-/releases
-ARG LILYPOND_VERSION="2.24.4"
+ARG LILYPOND_VERSION="2.26.0"
 
 RUN /usr/bin/apt-get update \
  && /usr/bin/apt-get dist-upgrade --assume-yes \
