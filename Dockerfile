@@ -1,4 +1,4 @@
-FROM python:3.14-slim
+FROM ghcr.io/astral-sh/uv:0.13.10-trixie-slim
 
 ARG DEBIAN_FRONTEND="noninteractive"
 
@@ -17,14 +17,13 @@ RUN /usr/bin/apt-get update \
  && /bin/rm --force --recursive /var/lib/apt/lists/* "lilypond-${LILYPOND_VERSION}-linux-x86_64.tar.gz"
 
 RUN /usr/sbin/useradd --create-home --shell /bin/bash --user-group python
-
 USER python
-RUN /usr/local/bin/python -m venv /home/python/venv
 
-COPY requirements.txt /home/python/docker-lilypond/requirements.txt
-RUN /home/python/venv/bin/pip install --no-cache-dir --requirement /home/python/docker-lilypond/requirements.txt
+WORKDIR /app
+COPY --chown=python:python .python-version pyproject.toml uv.lock ./
+RUN uv sync --frozen
 
-ENV PATH="/home/python/venv/bin:/lilypond/bin:${PATH}" \
+ENV PATH="/app/.venv/bin:/lilypond/bin:${PATH}" \
     PYTHONDONTWRITEBYTECODE="1" \
     PYTHONUNBUFFERED="1" \
     TZ="Etc/UTC"
