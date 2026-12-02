@@ -1,4 +1,4 @@
-FROM ghcr.io/astral-sh/uv:0.13.10-trixie-slim
+FROM ghcr.io/astral-sh/uv:0.13.12-trixie-slim
 
 ARG DEBIAN_FRONTEND="noninteractive"
 
